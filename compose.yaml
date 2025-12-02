@@ -1,0 +1,23 @@
+services:
+  sqlite-db:
+    build: ./sqlite-db
+    container_name: database
+    tty: true 
+    volumes:
+      - data-volume:/data
+    networks:
+      - test_WCS
+  
+  app-scripts:
+    build: ./app-scripts
+    container_name: scripts
+    depends_on:
+      - sqlite-db
+    networks:
+      - test_WCS
+
+volumes:
+  data-volume:
+
+networks:
+  test_WCS:

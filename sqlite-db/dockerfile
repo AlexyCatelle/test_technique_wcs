@@ -1,0 +1,7 @@
+FROM nouchka/sqlite3
+
+WORKDIR /data
+
+COPY *.csv /data/
+
+CMD ["sqlite3"]
