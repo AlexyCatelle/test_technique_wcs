@@ -4,4 +4,6 @@ WORKDIR /data
 
 COPY *.csv /data/
 
+VOLUME ["/data"]
+
 CMD ["sqlite3"]
